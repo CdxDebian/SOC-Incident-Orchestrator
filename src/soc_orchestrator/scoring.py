@@ -49,7 +49,7 @@ def detect_techniques(events: list[Event], ti: list[TIVerdict]) -> list[Techniqu
         if proc in {"powershell.exe", "pwsh.exe"}:
             add("T1059.001", "PowerShell", "Execution", _ev(e))
             if ENCODED_PS.search(cmd):
-                add("T1027", "Obfuscated Files or Information", "Defense Evasion", f"encoded command on {e.host}")
+                add("T1027", "Obfuscated Files or Information", "Stealth", f"encoded command on {e.host}")
             if DOWNLOAD_CRADLE.search(cmd):
                 add("T1105", "Ingress Tool Transfer", "Command and Control", f"download cradle on {e.host}")
         if parent in OFFICE and proc in SHELLS:
@@ -61,7 +61,7 @@ def detect_techniques(events: list[Event], ti: list[TIVerdict]) -> list[Techniqu
         if e.kind == "account_created":
             add("T1136.001", "Create Account: Local Account", "Persistence", f"account {e.user} on {e.host}")
         if e.kind == "log_cleared":
-            add("T1070.001", "Indicator Removal: Clear Windows Event Logs", "Defense Evasion", f"security log cleared on {e.host}")
+            add("T1685.005", "Disable or Modify Tools: Clear Windows Event Logs", "Defense Impairment", f"security log cleared on {e.host}")
         if e.kind in {"network", "dns"} and ({e.domain, e.dst_ip} & malicious):
             add("T1071.001", "Application Layer Protocol: Web Protocols", "Command and Control",
                 f"{e.host} -> {e.domain or e.dst_ip} (TI: malicious)")

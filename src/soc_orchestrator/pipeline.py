@@ -27,7 +27,7 @@ Responder = Callable[[str, str | None, Incident], str]
 
 
 # Which technique names the incident: most damaging first.
-TITLE_PRIORITY = ["T1003.001", "T1070.001", "T1071.001", "T1543.003", "T1136.001", "T1105", "T1204.002",
+TITLE_PRIORITY = ["T1003.001", "T1685.005", "T1071.001", "T1543.003", "T1136.001", "T1105", "T1204.002",
                   "T1059.001", "T1078", "T1110", "T1027"]
 
 

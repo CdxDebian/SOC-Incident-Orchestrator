@@ -49,7 +49,7 @@ Why this score:
   +30  known-malicious IOCs  ← ip 185.220.101.47 (Tor exit node; brute-force source); domain update-cdn.xyz …
   + 5  suspicious IOCs  ← sha256 9f2b4c1e…
   +30  ATT&CK techniques observed  ← T1110 Brute Force; T1078 Valid Accounts; T1059.001 PowerShell
-  +15  multi-stage activity (kill-chain progression)  ← Command and Control; Credential Access; Defense Evasion
+  +15  multi-stage activity (kill-chain progression)  ← Command and Control; Credential Access; Execution
   + 5  instruction-like text in telemetry (possible LLM manipulation)
 
 ⚠ Telemetry tried to talk to the AI:

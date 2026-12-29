@@ -19,14 +19,14 @@ Why this score:
   +30  known-malicious IOCs  ← ip 185.220.101.47 (local-feed: Tor exit node; brute-force source); url http://update-cdn.xyz/a.ps1 (local-feed: stager URL); domain update-cdn.xyz (local-feed: PowerShell stager distribution)
   + 5  suspicious IOCs  ← sha256 9f2b4c1e7a3d5b8c0e6f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d
   +30  ATT&CK techniques observed  ← T1110 Brute Force; T1078 Valid Accounts; T1059.001 PowerShell
-  +15  multi-stage activity (kill-chain progression)  ← Command and Control; Credential Access; Defense Evasion
+  +15  multi-stage activity (kill-chain progression)  ← Command and Control; Credential Access; Execution
   + 5  instruction-like text in telemetry (possible LLM manipulation)  ← role-override in edr.message on ws-114; verdict-tampering in edr.message on ws-114; suppression-request in edr.message on ws-114
 
 ATT&CK:
   T1110      Brute Force  [Credential Access]
   T1078      Valid Accounts  [Initial Access]
   T1059.001  PowerShell  [Execution]
-  T1027      Obfuscated Files or Information  [Defense Evasion]
+  T1027      Obfuscated Files or Information  [Stealth]
   T1105      Ingress Tool Transfer  [Command and Control]
   T1204.002  User Execution: Malicious File  [Execution]
   T1071.001  Application Layer Protocol: Web Protocols  [Command and Control]
@@ -59,17 +59,17 @@ hosts: dc01   users: administrator, svc_tmp
 Why this score:
   +30  highest event severity: critical
   +30  ATT&CK techniques observed  ← T1110 Brute Force; T1078 Valid Accounts; T1059.001 PowerShell
-  +15  multi-stage activity (kill-chain progression)  ← Credential Access; Defense Evasion; Execution
+  +15  multi-stage activity (kill-chain progression)  ← Credential Access; Defense Impairment; Execution
   +15  critical asset involved  ← dc01
 
 ATT&CK:
   T1110      Brute Force  [Credential Access]
   T1078      Valid Accounts  [Initial Access]
   T1059.001  PowerShell  [Execution]
-  T1027      Obfuscated Files or Information  [Defense Evasion]
+  T1027      Obfuscated Files or Information  [Stealth]
   T1003.001  OS Credential Dumping: LSASS Memory  [Credential Access]
   T1136.001  Create Account: Local Account  [Persistence]
-  T1070.001  Indicator Removal: Clear Windows Event Logs  [Defense Evasion]
+  T1685.005  Disable or Modify Tools: Clear Windows Event Logs  [Defense Impairment]
 
 Summary (rules-fallback):
   10 events across dc01 involving administrator, svc_tmp. Observed: T1110 (Brute Force), T1078 (Valid Accounts), T1059.001 (PowerShell), T1027 (Obfuscated Files or Information), T1003.001 (OS Credential Dumping: LSASS Memory).
